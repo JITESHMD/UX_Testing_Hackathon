@@ -1,0 +1,69 @@
+# Persona behaviour is enforced in CODE using these fields (not only in the AI prompt):
+#   zoom                  -> browser viewport is shrunk, like real browser zoom
+#   input_mode            -> mouse | keyboard (Tab only) | mixed (Tab first, mouse if Tab cannot reach)
+#   patience              -> failed attempts at the same thing before abandoning
+#   understands_icon_only -> if false, icon-only controls are not recognised at first
+#   notices_collapsed     -> if false, content inside collapsed sections is overlooked
+#   tries_variations      -> if true, retries an input in another format after a vague error
+#   reading_wpm           -> used to estimate time spent on a screen
+#   jargon                -> words this persona does not understand
+# Measured checks (0 turns a check off):
+#   min_font_px           -> text of a used control smaller than this is reported
+#   min_target_px         -> buttons smaller than this are reported (WCAG 2.5.8 asks for 24)
+#   max_form_fields       -> forms longer than this are reported
+#   slow_response_ms      -> actions slower than this are reported (includes automation overhead)
+#   max_journey_steps     -> journeys needing more actions than this count as too long
+- id: firsttimer
+  name: "First-Time User (Beginner)"
+  focus: "Learnability"
+  summary: "No prior knowledge of the application. Relies on labels, buttons and guidance."
+  goal_style: "Completes the journey with no prior knowledge. Reads instructions carefully and relies on clear labels."
+  traits: ["does not know the terminology", "relies on labels and guidance", "reads instructions carefully", "easily confused by jargon"]
+  detects: ["confusing navigation", "unclear button names", "missing onboarding or help text", "difficult sign-up", "unexpected steps"]
+  patience: 2
+  zoom: 1.0
+  input_mode: mouse
+  understands_icon_only: false
+  notices_collapsed: true
+  tries_variations: false
+  reading_wpm: 160
+  jargon: ["sku", "tender type", "billing instrument", "cvv2", "fulfilment", "initiate", "provisioning", "workspace", "verify identity", "authenticate"]
+  max_journey_steps: 20
+
+- id: elderly
+  name: "Elderly / Low-Vision User"
+  focus: "Accessibility"
+  summary: "Zooms to 175%, reads slowly and finds precise mouse movement difficult, so uses the keyboard."
+  goal_style: "Completes the journey despite visual and motor limitations. Needs large text, clear contrast and labels."
+  traits: ["175% zoom", "reads slowly", "needs clear contrast and large text", "uses the keyboard because precise pointing is hard"]
+  detects: ["small text", "poor colour contrast", "tiny buttons", "missing accessibility labels", "keyboard problems", "hard-to-read forms"]
+  patience: 3
+  zoom: 1.75
+  input_mode: keyboard
+  understands_icon_only: false
+  notices_collapsed: false
+  tries_variations: false
+  reading_wpm: 100
+  jargon: ["tender type", "cvv2", "billing instrument"]
+  min_font_px: 14
+  min_target_px: 24
+  max_journey_steps: 24
+
+- id: poweruser
+  name: "Impatient Power User"
+  focus: "Efficiency"
+  summary: "Finishes as fast as possible. Skims, uses the keyboard first and dislikes extra steps."
+  goal_style: "Wants to finish fast. Skims, uses Tab and Enter, and is frustrated by unnecessary steps, pop-ups and waiting."
+  traits: ["skims content", "uses the keyboard first", "frustrated by unnecessary steps", "expects quick responses"]
+  detects: ["too many clicks", "long forms", "slow responses", "unnecessary confirmations", "excessive pop-ups"]
+  patience: 2
+  zoom: 1.0
+  input_mode: mixed
+  understands_icon_only: true
+  notices_collapsed: true
+  tries_variations: true
+  reading_wpm: 420
+  jargon: []
+  max_form_fields: 5
+  slow_response_ms: 4000
+  max_journey_steps: 14

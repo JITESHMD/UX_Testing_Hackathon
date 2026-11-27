@@ -1,0 +1,134 @@
+/* Hexaware Brand Guidelines (Q1 2024). Change brand values here only. PDF copy: backend/app/services/brand.py */
+@theme {
+  --color-hx-blue: #3c2cda;
+  --color-hx-bright: #1d86ff;
+  --color-hx-electric: #14cbde;
+  --color-hx-dark: #07125e;
+  --color-hx-black: #040d43;
+  --color-hx-light: #eeeff2; /* the guide's RGB value; its printed hex differs */
+  --color-hx-white: #f8f8f9;
+  --color-hx-snow: #ffffff;
+  --color-hx-honey: #ea9d00;
+  --color-hx-canary: #f4cb4e;
+  --color-hx-line: #cbd0e5;
+  --color-hx-slate: #535983;
+  --color-hx-silver: #8088a7;
+  --color-hx-error: #da2d2c;
+
+  --font-sans: "Heebo", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Manrope", "Helvetica Neue", Arial, sans-serif;
+}
+
+:root { color-scheme: light; }
+/* Scrolling works everywhere (wheel, touch, keyboard); the scrollbars themselves are not drawn. */
+* { scrollbar-width: none; -ms-overflow-style: none; }
+*::-webkit-scrollbar { display: none; width: 0; height: 0; }
+body { margin: 0; background: var(--color-hx-white); color: var(--color-hx-black); font-family: var(--font-sans); font-weight: 300; font-size: 1rem; line-height: 1.55; }
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 300; line-height: 1.25; margin: 0; }
+h3, h4 { font-weight: 500; }
+/* The browser default for these is Bold, which the guidelines do not allow. */
+strong, b, th { font-weight: 500; }
+
+.panel { background: var(--color-hx-snow); border: 1px solid var(--color-hx-line); border-radius: 0.5rem; }
+.page-title { font-size: 2.25rem; color: var(--color-hx-black); }
+.section-title { font-family: var(--font-display); font-weight: 500; font-size: 1.05rem; color: var(--color-hx-dark); }
+.label { display: block; margin-bottom: 0.3rem; font-family: var(--font-display); font-size: 0.8rem; font-weight: 500; color: var(--color-hx-dark); }
+.hint { font-size: 0.8rem; color: var(--color-hx-slate); }
+.input { width: 100%; border: 1px solid var(--color-hx-silver); border-radius: 0.375rem; background: var(--color-hx-snow); color: var(--color-hx-black); padding: 0.6rem 0.75rem; font: inherit; font-weight: 400; font-size: 0.95rem; }
+.input:focus { border-color: var(--color-hx-blue); }
+.input:disabled { background: var(--color-hx-light); }
+input[type="checkbox"] { accent-color: var(--color-hx-blue); }
+input[type="password"]::-ms-reveal { display: none; }
+.link { color: var(--color-hx-blue); text-decoration: underline; text-underline-offset: 2px; }
+.data-table { width: 100%; text-align: left; font-size: 0.9rem; border-collapse: collapse; }
+.data-table th { font-family: var(--font-display); font-size: 0.78rem; color: var(--color-hx-blue); border-bottom: 1px solid var(--color-hx-blue); padding: 0.5rem; }
+.data-table td, .data-table tbody th { border-bottom: 1px solid var(--color-hx-line); padding: 0.55rem 0.5rem; vertical-align: top; color: var(--color-hx-black); font-family: var(--font-sans); font-size: 0.9rem; }
+:focus-visible { outline: 3px solid var(--color-hx-bright); outline-offset: 2px; }
+button:not(:disabled) { cursor: pointer; }
+
+/* 3D loader: a row of blocks turning in depth. */
+.loader { display: inline-flex; gap: 0.35rem; perspective: 220px; }
+.loader span { width: 0.85rem; height: 1.7rem; border-radius: 2px; background: var(--color-hx-blue); transform-style: preserve-3d; animation: loader-turn 1.2s ease-in-out infinite; }
+.loader span:nth-child(2) { background: var(--color-hx-bright); animation-delay: 0.12s; }
+.loader span:nth-child(3) { background: var(--color-hx-electric); animation-delay: 0.24s; }
+.loader span:nth-child(4) { background: var(--color-hx-bright); animation-delay: 0.36s; }
+.loader span:nth-child(5) { background: var(--color-hx-dark); animation-delay: 0.48s; }
+@keyframes loader-turn {
+  0%, 100% { transform: rotateY(0deg) translateZ(0) scaleY(0.65); }
+  50% { transform: rotateY(180deg) translateZ(14px) scaleY(1.15); }
+}
+
+.loader-small { gap: 0.18rem; }
+.loader-small span { width: 0.3rem; height: 0.85rem; background: var(--color-hx-electric); }
+.loader-small span:nth-child(even) { background: var(--color-hx-snow); }
+
+/* Used while a step has no known total. */
+.progress-sweep { animation: progress-sweep 1.8s ease-in-out infinite; }
+@keyframes progress-sweep {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(310%); }
+}
+
+/* ---- 3D interaction ---- */
+.press-3d { transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease, background-color 0.14s ease; transform-origin: center bottom; }
+.press-3d:not(:disabled):hover { transform: perspective(600px) translateY(-2px) rotateX(5deg); }
+.press-3d:not(:disabled):active { transform: perspective(600px) translateY(2px) rotateX(18deg) scale(0.96); }
+.card-edge { box-shadow: 0 3px 0 var(--color-hx-line); }
+.tabbar-3d { padding: 0.25rem; border: 1px solid var(--color-hx-line); border-radius: 0.5rem; background: var(--color-hx-light); perspective: 800px; }
+.tab-block { background: var(--color-hx-blue); box-shadow: 0 3px 0 var(--color-hx-dark); }
+
+/* 3D loader: a turning block in brand colours. */
+.cube-scene { display: grid; place-items: center; width: 4rem; height: 4rem; perspective: 320px; }
+.cube { position: relative; width: 2rem; height: 2rem; transform-style: preserve-3d; animation: cube-turn 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+.cube > span { position: absolute; inset: 0; border: 1px solid var(--color-hx-snow); opacity: 0.92; }
+.cube > span:nth-child(1) { background: var(--color-hx-blue); transform: translateZ(1rem); }
+.cube > span:nth-child(2) { background: var(--color-hx-dark); transform: rotateY(180deg) translateZ(1rem); }
+.cube > span:nth-child(3) { background: var(--color-hx-bright); transform: rotateY(90deg) translateZ(1rem); }
+.cube > span:nth-child(4) { background: var(--color-hx-electric); transform: rotateY(-90deg) translateZ(1rem); }
+.cube > span:nth-child(5) { background: var(--color-hx-bright); transform: rotateX(90deg) translateZ(1rem); }
+.cube > span:nth-child(6) { background: var(--color-hx-blue); transform: rotateX(-90deg) translateZ(1rem); }
+@keyframes cube-turn {
+  0% { transform: rotateX(-24deg) rotateY(0deg); }
+  50% { transform: rotateX(156deg) rotateY(180deg); }
+  100% { transform: rotateX(336deg) rotateY(360deg); }
+}
+
+/* Pages marked data-fit fill one screen. Small or short windows scroll normally instead of clipping. */
+@media (min-width: 1024px) and (min-height: 640px) {
+  .app-shell:has([data-fit]) { height: 100dvh; overflow: hidden; }
+}
+/* Tighter spacing on shorter laptop screens. */
+@media (min-width: 1024px) and (max-height: 900px) {
+  .app-shell:has([data-fit]) header > div { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+  .app-shell:has([data-fit]) footer > div { padding-top: 0.4rem; padding-bottom: 0.4rem; }
+  .app-shell:has([data-fit]) .min-h-28 { min-height: 5.75rem; }
+  .app-shell:has([data-fit]) .min-h-40 { min-height: 8rem; }
+}
+
+@media (min-width: 1024px) and (max-height: 740px) {
+  .app-shell:has([data-fit]) .short-hide { display: none; }
+}
+
+/* Sign-in loader: a 3D ring gyroscope. */
+.gyro { position: relative; display: block; width: 4.5rem; height: 4.5rem; transform-style: preserve-3d; perspective: 400px; }
+.gyro-ring { position: absolute; inset: 0; border-radius: 9999px; border: 3px solid transparent; }
+.gyro-ring-a { border-top-color: var(--color-hx-blue); border-bottom-color: var(--color-hx-blue); animation: gyro-a 1.5s linear infinite; }
+.gyro-ring-b { inset: 0.55rem; border-left-color: var(--color-hx-bright); border-right-color: var(--color-hx-bright); animation: gyro-b 1.2s linear infinite; }
+.gyro-ring-c { inset: 1.1rem; border-top-color: var(--color-hx-electric); border-bottom-color: var(--color-hx-electric); animation: gyro-c 0.95s linear infinite; }
+.gyro-core { position: absolute; inset: 1.85rem; border-radius: 9999px; background: var(--color-hx-dark); animation: gyro-core 1.2s ease-in-out infinite; }
+@keyframes gyro-a { from { transform: rotateX(62deg) rotateZ(0deg); } to { transform: rotateX(62deg) rotateZ(360deg); } }
+@keyframes gyro-b { from { transform: rotateY(62deg) rotateZ(0deg); } to { transform: rotateY(62deg) rotateZ(-360deg); } }
+@keyframes gyro-c { from { transform: rotateX(48deg) rotateY(38deg) rotateZ(0deg); } to { transform: rotateX(48deg) rotateY(38deg) rotateZ(360deg); } }
+@keyframes gyro-core { 0%, 100% { transform: scale(0.7); } 50% { transform: scale(1.1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+@media print {
+  body { background: #fff; }
+  .no-print { display: none !important; }
+  .panel { border-color: #ccc; }
+  .print-area article, .print-area li { break-inside: avoid; }
+  /* keep the pass-rate ring and result colours in the PDF */
+  .print-area * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

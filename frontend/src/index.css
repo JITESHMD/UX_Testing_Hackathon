@@ -1,0 +1,9 @@
+/* Approved weights only: Manrope Light/Medium/SemiBold (never Bold), Heebo Light/Regular/Medium. */
+@import "@fontsource/manrope/300.css";
+@import "@fontsource/manrope/500.css";
+@import "@fontsource/manrope/600.css";
+@import "@fontsource/heebo/300.css";
+@import "@fontsource/heebo/400.css";
+@import "@fontsource/heebo/500.css";
+@import "tailwindcss";
+@import "./theme.css";

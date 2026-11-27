@@ -1,0 +1,25 @@
+# secrets
+.env
+.env.*
+!.env.example
+backend/config/.env
+
+# python
+.venv/
+ux_venv/
+.run/
+__pycache__/
+.pytest_cache/
+
+# node
+node_modules/
+dist/
+
+# runtime data
+backend/logs/*
+!backend/logs/.gitkeep
+backend/storage/*
+!backend/storage/.gitkeep
+
+# local tool data
+.claude/

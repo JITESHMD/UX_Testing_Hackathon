@@ -1,0 +1,10 @@
+{
+  "name": "uxagent-mcp-runtime",
+  "private": true,
+  "description": "Node packages used by the Python backend: Playwright MCP and axe-core",
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@playwright/mcp": "0.0.86",
+    "axe-core": "4.14.1"
+  }
+}
